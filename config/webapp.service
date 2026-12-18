@@ -1,0 +1,14 @@
+[Unit]
+Description=Demo Web App
+After=network.target
+
+[Service]
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp/app
+EnvironmentFile=/opt/webapp/config/app.env
+ExecStart=/usr/bin/python3 /opt/webapp/app/app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
